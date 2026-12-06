@@ -1,0 +1,51 @@
+/* Security password form */
+
+.profile-settings-panel .personal-details-form {
+  max-width: 600px;
+  margin-top: 28px;
+}
+
+.profile-settings-panel .settings-field input {
+  width: 100%;
+}
+
+.profile-settings-panel .settings-field input:focus {
+  outline: none;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.profile-settings-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Password Show / Hide */
+
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 65px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #a78bfa;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.password-toggle-btn:hover {
+  color: #8b5cf6;
+}
