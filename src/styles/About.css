@@ -1,0 +1,161 @@
+
+.about-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 35px;
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.about-label {
+  color: #b99aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-hero h1 {
+  font-size: 32px;
+  margin: 12px 0 25px;
+  color: #ffffff;
+}
+
+.founder-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 35px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(185, 154, 255, 0.2);
+  text-align: center;
+}
+
+.founder-avatar {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #5426a8);
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.founder-card h2 {
+  color: white;
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.founder-role {
+  color: #b99aff;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.founder-divider {
+  width: 55px;
+  height: 3px;
+  margin: 22px auto;
+  background: #9b72ff;
+  border-radius: 5px;
+}
+
+.founder-description {
+  color: #c5bfd3;
+  line-height: 1.8;
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0 auto 22px;
+}
+
+.founder-contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: white;
+}
+
+.founder-contact a {
+  color: #c5a6ff;
+  text-decoration: none;
+}
+
+.founder-contact a:hover {
+  text-decoration: underline;
+}
+
+.founder-story {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.story-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(185, 154, 255, 0.15);
+}
+
+.story-icon {
+  font-size: 28px;
+}
+
+.story-card h3 {
+  color: white;
+  margin: 15px 0 10px;
+}
+
+.story-card p {
+  color: #bdb5cb;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.about-footer {
+  margin-top: 45px;
+  text-align: center;
+  color: #a69bb8;
+}
+
+.about-footer img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.about-footer p {
+  color: white;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.about-footer span {
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .founder-card {
+    padding: 25px 18px;
+  }
+
+  .founder-story {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 26px;
+  }
+}

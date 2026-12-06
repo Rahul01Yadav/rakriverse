@@ -162,7 +162,7 @@ const handleRegister = async (e) => {
       <div className="auth-card">
 
         <div className="auth-brand">
-          <span className="auth-logo">QV</span>
+          <span className="auth-logo">RK</span>
           <h1>RaKriVerse</h1>
         </div>
 

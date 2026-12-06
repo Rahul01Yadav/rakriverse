@@ -24,6 +24,7 @@ import Results from "./pages/Results";
 import Leaderboard from "./pages/Leaderboard";
 import Profile from "./pages/Profile";
 import Others from "./pages/Others";
+import About from "./pages/About";
 
 import DuoChallenge from "./pages/DuoChallenge";
 
@@ -546,6 +547,7 @@ export default function App() {
     Profile: "Your profile",
     DuoChallenge: "Duo Challenge",
     Others: "Game Modes",
+    About: "About the Founder",
   };
 
   // Questions for the currently selected category
@@ -579,6 +581,8 @@ export default function App() {
     />
   );
 }
+
+
 
 else if (page === "DailyChallenge") {
     content = (
@@ -643,16 +647,20 @@ else if (page === "DailyChallenge") {
         currentUserId={currentUser?.id || currentUser?._id}
       />
     );
-  } else {
-    content = (
-      <Profile
-        profileName={name}
-        setProfileName={setName}
-        stats={stats}
-        currentUser={currentUser}
-      />
-    );
-  }
+  } else if (page === "About") {
+  content = <About />;
+} else {
+  content = (
+    <Profile
+      profileName={name}
+      setProfileName={setName}
+      stats={stats}
+      currentUser={currentUser}
+    />
+  );
+}
+
+  
 
   return (
     <div className="app-layout">

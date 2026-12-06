@@ -1,6 +1,5 @@
 
 import React from "react";
-
 import appConfig from "../config/appConfig";
 
 const links = [
@@ -17,8 +16,17 @@ export default function Sidebar({ page, setPage }) {
       <button
         className="brand"
         onClick={() => setPage("Home")}
+        aria-label="RAKRIVERSE Home"
       >
-        {appConfig.name}
+        <img
+          src="/logo.png"
+          alt="RAKRIVERSE Logo"
+          className="sidebar-logo"
+        />
+
+        <span className="brand-name">
+          {appConfig.name}
+        </span>
       </button>
 
       <p className="muted">MENU</p>
@@ -33,9 +41,22 @@ export default function Sidebar({ page, setPage }) {
           }
           onClick={() => setPage(item)}
         >
-          {item === "Others" ? "🎮 Others" : item}
+          {item === "Others"
+            ? "Others"
+            : item === "About"
+              ? "About"
+              : item}
         </button>
       ))}
+      <div className="sidebar-bottom">
+        <button
+          className={page === "About" ? "nav-item active" : "nav-item"}
+          onClick={() => setPage("About")}
+        >
+          About
+        </button>
+      </div>
     </aside>
   );
 }
+

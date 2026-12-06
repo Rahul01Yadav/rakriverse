@@ -51,13 +51,33 @@ button {
 }
 
 .brand {
-  background: none;
-  border: 0;
-
-  font: 700 23px "Space Grotesk";
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 8px;
+  margin-bottom: 25px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
   text-align: left;
+}
 
-  padding: 0 5px 40px;
+.sidebar-logo {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  white-space: nowrap;
 }
 
 .brand span {
@@ -2070,4 +2090,16 @@ button {
 
 .password-toggle-btn:hover {
   color: #8b5cf6;
+}
+
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
