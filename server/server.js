@@ -20,7 +20,7 @@ const leaderboardRoutes = require("./routes/leaderboardRoutes");
 app.use("/api/leaderboard", leaderboardRoutes);
 
 app.get("/", (req, res) => {
-  res.send(""RAKRIVERSE API is running!");
+  res.send("RAKRIVERSE API is running!");
 });
 
 const PORT = process.env.PORT || 5000;
