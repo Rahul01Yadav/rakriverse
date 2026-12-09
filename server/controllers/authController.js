@@ -654,6 +654,53 @@ const changePassword = async (req, res) => {
   }
 };
 
+
+
+// UPDATE PLAYER PROFILE
+const updateProfile = async (req, res) => {
+  try {
+    const { name } = req.body;
+
+    if (typeof name !== "string" || !name.trim()) {
+      return res.status(400).json({
+        message: "Display name cannot be empty.",
+      });
+    }
+
+    const updatedName = name.trim();
+
+    if (updatedName.length > 40) {
+      return res.status(400).json({
+        message: "Display name cannot exceed 40 characters.",
+      });
+    }
+
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found.",
+      });
+    }
+
+    user.name = updatedName;
+
+    await user.save();
+
+    return res.status(200).json({
+      message: "Display name updated successfully!",
+      user: getPublicUser(user),
+    });
+  } catch (error) {
+    console.error("Update Profile Error:", error);
+
+    return res.status(500).json({
+      message: "Unable to update profile.",
+    });
+  }
+};
+
+
 // CALCULATE PLAYER RANK
 const calculateRank = (quizzesPlayed) => {
   const ranks = ["Bronze", "Silver", "Gold", "Platinum", "Diamond"];
@@ -846,6 +893,7 @@ const saveQuizResult = async (req, res) => {
   }
 };
 
+
 module.exports = {
   registerUser,
   verifyRegistrationOTP,
@@ -855,5 +903,6 @@ module.exports = {
   verifyResetOTP,
   resetPassword,
   changePassword,
+  updateProfile,
   saveQuizResult,
 };

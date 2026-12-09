@@ -95,6 +95,20 @@ export const resetPassword = async (data) => {
   });
 };
 
+// Update player profile
+export const updateProfile = async (profileData, token) => {
+  const data = await apiRequest("/auth/profile", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify(profileData)
+  });
+
+  return data.user;
+};
+
 // Change password
 export const changePassword = async (passwordData, token) => {
   return apiRequest("/auth/change-password", {

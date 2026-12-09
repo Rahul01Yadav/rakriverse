@@ -1,9 +1,11 @@
 
 import React, { useState, useEffect } from "react";
-import { changePassword } from "../config/api";
+import { changePassword, updateProfile } from "../config/api";
 
 export default function Profile({
   profileName,
+  setProfileName,
+  onProfileUpdated,
   stats,
   currentUser
 }) {
@@ -29,6 +31,9 @@ export default function Profile({
   const [passwordError, setPasswordError] = useState("");
   const [passwordLoading, setPasswordLoading] = useState(false);
 
+  const [message, setMessage] = useState("");
+  const [savingProfile, setSavingProfile] = useState(false);
+
   useEffect(() => {
     setFormData({
       name: profileName || "",
@@ -36,8 +41,6 @@ export default function Profile({
       phone: currentUser?.phone || ""
     });
   }, [profileName, currentUser]);
-
-  const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -56,9 +59,59 @@ export default function Profile({
     setMessage("");
   };
 
-  const handleSave = (e) => {
+  // SAVE DISPLAY NAME TO MONGODB
+  const handleSave = async (e) => {
     e.preventDefault();
-    setMessage("Your changes are ready. Database connection comes next.");
+
+    setMessage("");
+
+    const updatedName = formData.name.trim();
+
+    if (!updatedName) {
+      setMessage("Display name cannot be empty.");
+      return;
+    }
+
+    if (updatedName.length > 40) {
+      setMessage("Display name cannot exceed 40 characters.");
+      return;
+    }
+
+    const token = localStorage.getItem("quizverse_token");
+
+    if (!token) {
+      setMessage("Session expired. Please log in again.");
+      return;
+    }
+
+    try {
+      setSavingProfile(true);
+
+      const updatedUser = await updateProfile(
+        { name: updatedName },
+        token
+      );
+
+      setFormData((previous) => ({
+        ...previous,
+        name: updatedUser.name
+      }));
+
+      // Update the name displayed in the app
+      setProfileName?.(updatedUser.name);
+
+      // Update the complete user object in App.jsx
+      onProfileUpdated?.(updatedUser);
+
+      setMessage("Display name updated successfully!");
+
+    } catch (error) {
+      setMessage(
+        error.message || "Unable to update display name."
+      );
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const handlePasswordChange = async (e) => {
@@ -400,8 +453,8 @@ export default function Profile({
                 type="email"
                 name="email"
                 value={formData.email}
-                onChange={handleChange}
-                placeholder="Enter your email address"
+                readOnly
+                placeholder="Email address"
               />
               <small>
                 {currentUser?.isEmailVerified
@@ -417,8 +470,8 @@ export default function Profile({
                 type="tel"
                 name="phone"
                 value={formData.phone}
-                onChange={handleChange}
-                placeholder="Enter your phone number"
+                readOnly
+                placeholder="Phone number"
               />
               <small>
                 {currentUser?.isPhoneVerified
@@ -438,6 +491,7 @@ export default function Profile({
                 type="button"
                 className="settings-cancel-btn"
                 onClick={handleCancel}
+                disabled={savingProfile}
               >
                 Cancel
               </button>
@@ -445,8 +499,9 @@ export default function Profile({
               <button
                 type="submit"
                 className="settings-save-btn"
+                disabled={savingProfile}
               >
-                Save Changes
+                {savingProfile ? "Saving..." : "Save Changes"}
               </button>
             </div>
 
@@ -454,7 +509,6 @@ export default function Profile({
         </div>
       )}
 
-      {/* SECURITY */}
       {/* SECURITY */}
       {activeTab === "Security" && (
         <div className="profile-settings-panel">

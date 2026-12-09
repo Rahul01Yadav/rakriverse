@@ -10,53 +10,79 @@ const links = [
   "Others"
 ];
 
-export default function Sidebar({ page, setPage }) {
+export default function Sidebar({
+  page,
+  setPage,
+  isOpen,
+  onClose
+}) {
+  const handleNavigation = (selectedPage) => {
+    setPage(selectedPage);
+    onClose?.();
+  };
+
   return (
-    <aside className="sidebar">
-      <button
-        className="brand"
-        onClick={() => setPage("Home")}
-        aria-label="RAKRIVERSE Home"
-      >
-        <img
-          src="/logo.png"
-          alt="RAKRIVERSE Logo"
-          className="sidebar-logo"
+    <>
+      {isOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={onClose}
+          aria-hidden="true"
         />
+      )}
 
-        <span className="brand-name">
-          {appConfig.name}
-        </span>
-      </button>
-
-      <p className="muted">MENU</p>
-
-      {links.map((item) => (
+      <aside
+        className={`sidebar ${isOpen ? "sidebar-open" : ""}`}
+      >
         <button
-          key={item}
-          className={
-            page === item
-              ? "nav-item active"
-              : "nav-item"
-          }
-          onClick={() => setPage(item)}
+          className="sidebar-mobile-close"
+          onClick={onClose}
+          aria-label="Close navigation menu"
         >
-          {item === "Others"
-            ? "Others"
-            : item === "About"
-              ? "About"
-              : item}
+          ✕
         </button>
-      ))}
-      <div className="sidebar-bottom">
+
         <button
-          className={page === "About" ? "nav-item active" : "nav-item"}
-          onClick={() => setPage("About")}
+          className="brand"
+          onClick={() => handleNavigation("Home")}
+          aria-label="RAKRIVERSE Home"
         >
-          About
+          <img
+            src="/logo.png"
+            alt="RAKRIVERSE Logo"
+            className="sidebar-logo"
+          />
+
+          <span className="brand-name">
+            {appConfig.name}
+          </span>
         </button>
-      </div>
-    </aside>
+
+        <p className="muted">MENU</p>
+
+        {links.map((item) => (
+          <button
+            key={item}
+            className={
+              page === item ? "nav-item active" : "nav-item"
+            }
+            onClick={() => handleNavigation(item)}
+          >
+            {item}
+          </button>
+        ))}
+
+        <div className="sidebar-bottom">
+          <button
+            className={
+              page === "About" ? "nav-item active" : "nav-item"
+            }
+            onClick={() => handleNavigation("About")}
+          >
+            About
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
-

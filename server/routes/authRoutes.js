@@ -13,6 +13,7 @@ const {
   verifyResetOTP,
   resetPassword,
   changePassword,
+  updateProfile,
   saveQuizResult
 } = require("../controllers/authController");
 
@@ -27,6 +28,7 @@ router.post("/verify-reset-otp", verifyResetOTP);
 router.post("/reset-password", resetPassword);
 
 router.put("/change-password", protect, changePassword);
+router.put("/profile", protect, updateProfile);
 
 router.get("/me", protect, (req, res) => {
   res.status(200).json({

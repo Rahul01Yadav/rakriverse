@@ -90,6 +90,7 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [page, setPage] = useState("Home");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [category, setCategory] = useState(null);
   const [parentCategory, setParentCategory] = useState(null);
@@ -381,8 +382,8 @@ export default function App() {
   };
 
   const startDuoChallenge = () => {
-  setPage("DuoChallenge");
-};
+    setPage("DuoChallenge");
+  };
 
   const startDailyChallenge = () => {
     const today = getTodayKey();
@@ -573,18 +574,18 @@ export default function App() {
       />
     );
   }
-  
- else if (page === "Others") {
-  content = (
-    <Others
-      onDuoChallenge={() => setPage("DuoChallenge")}
-    />
-  );
-}
+
+  else if (page === "Others") {
+    content = (
+      <Others
+        onDuoChallenge={() => setPage("DuoChallenge")}
+      />
+    );
+  }
 
 
 
-else if (page === "DailyChallenge") {
+  else if (page === "DailyChallenge") {
     content = (
       <DailyChallenge
         onStart={startDailyChallenge}
@@ -595,14 +596,14 @@ else if (page === "DailyChallenge") {
     );
   }
   else if (page === "DuoChallenge") {
-  content = (
-    <DuoChallenge
-  questionBank={questionBank}
-  categories={categories}
-  onHome={() => setPage("Home")}
-/>
-  );
-}
+    content = (
+      <DuoChallenge
+        questionBank={questionBank}
+        categories={categories}
+        onHome={() => setPage("Home")}
+      />
+    );
+  }
 
   else if (page === "Category") {
     content = (
@@ -648,25 +649,35 @@ else if (page === "DailyChallenge") {
       />
     );
   } else if (page === "About") {
-  content = <About />;
-} else {
-  content = (
-    <Profile
-      profileName={name}
-      setProfileName={setName}
-      stats={stats}
-      currentUser={currentUser}
-    />
-  );
-}
+    content = <About />;
+  } else {
+    content = (
+      <Profile
+        profileName={name}
+        setProfileName={setName}
+        onProfileUpdated={(updatedUser) => {
+          setCurrentUser((previous) => ({
+            ...previous,
+            ...updatedUser
+          }));
 
-  
+          setName(updatedUser.name || "");
+        }}
+        stats={stats}
+        currentUser={currentUser}
+      />
+    );
+  }
+
+
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout ${sidebarOpen ? "sidebar-collapsed" : ""}`}>
       <Sidebar
         page={page}
         setPage={setPage}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       <main className="main-area">
@@ -675,6 +686,7 @@ else if (page === "DailyChallenge") {
           profileName={name}
           setPage={setPage}
           onLogout={handleLogout}
+          onMenuClick={() => setSidebarOpen((previous) => !previous)}
         />
 
         <div className="page-content">
@@ -692,7 +704,10 @@ else if (page === "DailyChallenge") {
           <button
             className={page === nav ? "active" : ""}
             key={nav}
-            onClick={() => setPage(nav)}
+            onClick={() => {
+              setPage(nav);
+              setSidebarOpen(false);
+            }}
           >
             <span>{icon}</span>
             {nav}

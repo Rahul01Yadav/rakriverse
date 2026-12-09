@@ -2103,3 +2103,365 @@ button {
   padding-top: 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* =================================
+   MOBILE & TABLET RESPONSIVE FIX
+================================= */
+
+.sidebar {
+  width: 225px;
+  min-width: 225px;
+}
+
+/* Hide desktop sidebar on mobile and tablets */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none !important;
+  }
+
+  .main-area {
+    margin-left: 0 !important;
+    width: 100%;
+    padding-bottom: 70px;
+  }
+
+  .mobile-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 5px;
+    background: #10182b;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-content {
+    width: 100%;
+    padding: 18px 15px;
+  }
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* SIDEBAR MOBILE CLOSE BUTTON */
+
+.sidebar-mobile-close {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-bottom: 15px;
+  border: 1px solid #39365f;
+  border-radius: 9px;
+  background: #1b1c39;
+  color: #c4b5fd;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebar-mobile-close:hover {
+  background: #39305f;
+  color: white;
+}
+
+/* SIDEBAR OVERLAY */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =================================
+   RAKRIVERSE HEADER MENU BUTTON
+================================= */
+
+.header-title-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mobile-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 10px;
+
+  color: #c4b5fd;
+  font-size: 20px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: #39305f;
+  border-color: #a78bfa;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.mobile-menu-btn:active {
+  transform: scale(0.95);
+}
+
+/* =================================
+   SIDEBAR CLOSE BUTTON
+================================= */
+
+.sidebar-mobile-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  margin-bottom: 15px;
+
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 9px;
+
+  color: #c4b5fd;
+  font-size: 18px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-mobile-close:hover {
+  background: #39305f;
+  color: white;
+  border-color: #a78bfa;
+}
+
+
+/* =========================================
+   RAKRIVERSE RESPONSIVE SIDEBAR
+========================================= */
+
+/* Smooth desktop sidebar transition */
+
+.sidebar {
+  z-index: 1200;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.main-area {
+  transition: margin-left 0.3s ease;
+}
+
+/* Desktop: collapse sidebar */
+
+.app-layout.sidebar-collapsed .sidebar {
+  transform: translateX(-100%);
+}
+
+.app-layout.sidebar-collapsed .main-area {
+  margin-left: 0;
+}
+
+/* Hamburger button on all screen sizes */
+
+.header-title-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mobile-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  background: #211d40;
+  border: 1px solid #48416f;
+  border-radius: 10px;
+  color: #c4b5fd;
+
+  font-size: 21px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: #39305f;
+  border-color: #a78bfa;
+  color: white;
+}
+
+/* Close button */
+
+.sidebar-mobile-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  margin-bottom: 15px;
+
+  background: #211d40;
+  border: 1px solid #48416f;
+  border-radius: 10px;
+  color: #c4b5fd;
+
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* Overlay */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* Tablet and mobile drawer */
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    display: flex !important;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 270px;
+    min-width: 270px;
+    height: 100vh;
+
+    padding: 22px 18px;
+    background: #0d1427;
+
+    z-index: 1200;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    overflow-y: auto;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.35);
+  }
+
+  .app-layout .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-close {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+
+    z-index: 1100;
+  }
+
+  .main-area {
+    margin-left: 0 !important;
+    width: 100%;
+    padding-bottom: 70px;
+  }
+
+  .app-layout.sidebar-collapsed .main-area {
+    margin-left: 0 !important;
+  }
+
+  .mobile-nav {
+    z-index: 1000;
+  }
+}
+
+/* RAKRIVERSE LOGO BACKGROUND */
+
+.app-layout {
+  position: relative;
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      rgba(7, 11, 25, 0.88),
+      rgba(7, 11, 25, 0.94)
+    ),
+    url("/logo.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Keep app content above the background */
+.main-area {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep sidebar visually separate */
+.sidebar {
+  background: rgba(13, 20, 39, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+/* EXPLORE CATEGORY SEARCH */
+
+.explore-search input,
+input[placeholder*="Search categories"] {
+  background: rgba(25, 31, 58, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(150, 120, 255, 0.45);
+  border-radius: 10px;
+  padding: 12px 15px;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.25s ease;
+}
+input[placeholder*="Search categories"] {
+  margin-bottom: 22px;
+}
+
+.explore-search input::placeholder,
+input[placeholder*="Search categories"]::placeholder {
+  color: #a6afd0;
+}
+
+.explore-search input:focus,
+input[placeholder*="Search categories"]:focus {
+  border-color: #9b7aff;
+  box-shadow: 0 0 12px rgba(155, 122, 255, 0.25);
+  background: rgba(30, 35, 68, 0.98);
+}
+
+/* Space between category search and category list */
+.explore-search {
+  margin-bottom: 22px;
+}
