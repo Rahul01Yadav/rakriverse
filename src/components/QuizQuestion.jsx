@@ -1,5 +1,5 @@
-import React from "react";
-import { useState } from "react";
+
+import React, { useState } from "react";
 
 import AnswerOption from "./AnswerOption";
 import ProgressBar from "./ProgressBar";
@@ -15,7 +15,10 @@ export default function QuizQuestion({
   const [textAnswer, setTextAnswer] = useState("");
   const [show, setShow] = useState(false);
 
-  const isText = question.type === "unscramble";
+  // Default missing question types to MCQ
+  const questionType = question.type || "mcq";
+
+  const isText = questionType === "unscramble";
 
   const answer = isText
     ? textAnswer.trim().toUpperCase()
@@ -23,7 +26,7 @@ export default function QuizQuestion({
 
   const isCorrect =
     answer.toLowerCase() ===
-    question.answer.toLowerCase();
+    String(question.answer || "").toLowerCase();
 
   return (
     <div className="quiz-shell">
@@ -45,7 +48,7 @@ export default function QuizQuestion({
 
       <section className="quiz-card">
         <p className="eyebrow">
-          {question.type.toUpperCase()}
+          {questionType.toUpperCase()}
         </p>
 
         <h1>{question.question}</h1>
@@ -62,7 +65,7 @@ export default function QuizQuestion({
           />
         ) : (
           <div className="answer-grid">
-            {question.options.map((option, i) => (
+            {(question.options || []).map((option, i) => (
               <AnswerOption
                 key={option}
                 option={option}
