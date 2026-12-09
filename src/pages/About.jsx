@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Instagram } from "lucide-react";
 import "../styles/About.css";
 
 export default function About() {
@@ -37,6 +38,19 @@ export default function About() {
               rakriverse@gmail.com
             </a>
           </div>
+
+          {/* Instagram */}
+          <div className="founder-contact instagram-contact">
+            <Instagram size={19} />
+            <a
+              href="https://www.instagram.com/rakriverse/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @rakriverse
+            </a>
+          </div>
+
         </div>
       </section>
 

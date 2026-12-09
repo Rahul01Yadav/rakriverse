@@ -159,3 +159,22 @@
     font-size: 26px;
   }
 }
+
+.instagram-contact {
+  margin-top: 12px;
+}
+
+.instagram-contact svg {
+  color: #e1306c;
+  flex-shrink: 0;
+}
+
+.instagram-contact a {
+  color: #d9c7ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.instagram-contact a:hover {
+  color: #e1306c;
+}
